@@ -66,13 +66,16 @@ function registCallEvent(call){
 }
 
 function auth(){
-  let userId = document.getElementById('userId').value;
-  if(userId){
-    const authOption = { userId: userId, accessToken: "" };
+  let userId = document.getElementById('userId').value.trim();
+  // The access token stays only in memory. Don't save it in code, files, URLs, or browser storage.
+  let accessToken = document.getElementById('accessToken').value.trim();
+  if(userId && accessToken){
+    const authOption = { userId: userId, accessToken: accessToken };
 
     SendBirdCall.authenticate(authOption,(user,error)=>{
       if (error) {
         console.error(`SendBird Authenticate Error = ${error}`);
+        alert(`Failed to log in: ${error.message || error}`);
         return ;
       } else {
         console.log('authenticated');
@@ -84,7 +87,7 @@ function auth(){
       }
     });
   } else {
-    alert('need user id');
+    alert('need user id and access token');
   }
 }
 
