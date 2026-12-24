@@ -17,29 +17,25 @@ SendBird provides `SendBirdCall` framework for your app enabling real-time `voic
 3. Note the `Application ID` for future reference.
 4. [Contact sales](https://sendbird.com/contact-sales) to get the `Calls` menu enabled in the dashboard. (Self-serve coming soon.)
 
-## Creating test users
-1. In the SendBird dashboard, navigate to the `Users` menu.
-2. Create at least two new users, one that will be the `caller`, and one that will be the `callee`.
-3. Note the `User ID` of each user for future reference.
-
-## Allow the samples to connect
-For security, new Sendbird applications turn off logging in without an access token by default. These samples log in with only a user ID, so turn it on only in a **test application**.
-
-In the [Sendbird Dashboard](https://dashboard.sendbird.com), select your application, go to **Settings > Application > Security**, and set **Access token permission** to **Read & Write** (shown as **Call and answer** in the **Calls** column). Then select **Save**.
-
-Or use the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart) 0.7.0 or later, which requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x). In `sendbird setup`, select your **test application** and save it as the default, because the next command changes that application.
+## Create test users and access tokens
+The samples log in with a user ID and an access token. Use the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart) 0.7.0 or later, which requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x), to create two test users with an access token. In `sendbird setup`, select the application you use for the samples and save it as the default.
 
 ```bash
 npm install -g @sendbird/cli@latest
 sendbird setup
-sendbird app auth-policy set --guest-user-policy 0 --yes
+sendbird chat user create --user-id sample-user-1 --nickname "Sample User 1" --profile-url "" --issue-access-token true --secret-output ~/sample-user-1.json --yes
+sendbird chat user create --user-id sample-user-2 --nickname "Sample User 2" --profile-url "" --issue-access-token true --secret-output ~/sample-user-2.json --yes
 ```
 
-To turn it off again, run the last command with `--guest-user-policy 2`.
+Each command saves the user to a new file in your home directory. Open the file, and use the `access_token` value to log in.
 
-A user who has been issued a token always needs it, so log in with a user ID that has none.
+To get a token for an existing user, run the following command. It replaces the user's current token. The output file must not exist yet, so use a new file name each time.
 
-> **Warning**: With this setting, anyone who has your application ID can log in as any user who has no token. Don't use it in production. Select **Deny login**, and authenticate users with a token.
+```bash
+sendbird chat user token issue --id USER_ID --secret-output ~/USER_ID-token.json --yes
+```
+
+Use one user as the caller and the other as the callee. The samples keep the access token only in memory, so enter it again each time you reload the page or open another sample. Don't put an access token in source code or URLs.
 
 ## Installing and running the sample application
 1\. Clone this repository 
